@@ -1,21 +1,40 @@
 const Admin = require("../models/Admin");
 
 
+// =====================================================
 // 👑 REGISTER ADMIN
+// =====================================================
+
 const registerAdmin = async (req, res) => {
 
   try {
 
-    const newAdmin = new Admin(req.body);
+    const { email, password } = req.body;
 
-    await newAdmin.save();
+    const adminExists = await Admin.findOne({ email });
+
+    if (adminExists) {
+
+      return res.json({
+        success: false,
+        message: "Admin already exists"
+      });
+
+    }
+
+    const admin = await Admin.create({
+      email,
+      password
+    });
 
     res.json({
       success: true,
-      message: "Admin Registered"
+      admin
     });
 
-  } catch (error) {
+  }
+
+  catch (error) {
 
     res.json({
       success: false,
@@ -27,7 +46,11 @@ const registerAdmin = async (req, res) => {
 };
 
 
+
+// =====================================================
 // 🔐 LOGIN ADMIN
+// =====================================================
+
 const loginAdmin = async (req, res) => {
 
   try {
@@ -43,7 +66,7 @@ const loginAdmin = async (req, res) => {
 
       return res.json({
         success: false,
-        message: "Invalid Credentials"
+        message: "Invalid credentials"
       });
 
     }
@@ -53,7 +76,9 @@ const loginAdmin = async (req, res) => {
       admin
     });
 
-  } catch (error) {
+  }
+
+  catch (error) {
 
     res.json({
       success: false,

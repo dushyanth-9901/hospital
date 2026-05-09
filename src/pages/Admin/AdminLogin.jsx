@@ -24,7 +24,7 @@ function AdminLogin() {
       return;
     }
 
-    fetch("http://localhost:5000/admin-login", {
+    fetch("http://localhost:5000/api/auth/login", {
 
       method: "POST",
 
